@@ -1,0 +1,3 @@
+Explain this financial-data term to a beginner in plain language:
+{term}
+Use a neutral educational example. Do not give investment advice or predict prices.

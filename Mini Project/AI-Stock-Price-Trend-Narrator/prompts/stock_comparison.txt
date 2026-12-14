@@ -1,0 +1,5 @@
+Compare the two symbols using only the supplied, application-calculated historical statistics.
+Describe similarities and differences in historical movement and variability.
+Do not rank them as investments, recommend either symbol, or predict future prices.
+Statistics:
+{comparison_statistics}
