@@ -1,4 +1,4 @@
-﻿# AI-48 Test Log — Stock Price Trend Narrator
+# AI-48 Test Log — Stock Price Trend Narrator
 
 Verification date: 14 December 2026
 
@@ -124,3 +124,34 @@ These items must not be marked PASS until tested.
 - Documentation scan found no Groq API key pattern.
 - Real API credentials must remain in private environment variables or Streamlit Cloud Secrets.
 - Never commit .env or secrets.toml.
+
+
+## 10. Reliability verification update ? 14 December 2026
+
+### Automated verification
+- Full test suite: **39 passed, 0 failed**.
+- Test execution time: **1.07 seconds**.
+- Python compilation (`python -m compileall -q src app.py`): PASS, exit code 0.
+- Git whitespace validation: pending final verification.
+
+### Responsible-AI safety filter
+- Narrowed lexical checks to focus on actionable investment recommendations and unsupported future promises.
+- Preserved neutral educational discussion of buy/sell/hold terminology and price targets.
+- Added regression tests for suggested purchases and direct stock recommendations.
+- The filter remains a lexical guardrail, not a guarantee of detecting every unsafe response.
+
+### AI provider error handling
+- Added centralized handling for rate limits, authentication failures, timeouts, connection failures, and provider status errors.
+- Integrated the formatter into all four AI interface exception handlers.
+- Unit tests verify safe messages and prevent provider exception details from appearing in the UI.
+- Real provider timeout, rate-limit, and authentication failure scenarios have **not** been independently triggered and remain UNVERIFIED.
+
+### Deployment status
+- The previously published Streamlit deployment was tested before these latest local reliability changes.
+- These latest changes have not yet been pushed or redeployed.
+- Latest public deployment verification after these changes: **UNVERIFIED**.
+
+### Security
+- No API key values were added to source code or documentation.
+- Keep real credentials in private environment variables or Streamlit Community Cloud Secrets.
+- Preserve `.env` and `secrets.toml` outside source control.

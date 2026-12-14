@@ -11,6 +11,7 @@ from src.analytics import calculate_indicators, summarize_period, biggest_moves
 from src.groq_client import generate_narrative, generate_comparison, generate_term_explanation
 from src.safety import validate_narrative
 from src.ai_assistant import answer_question
+from src.ai_errors import format_ai_error
 from src.global_market_data import get_catalog, load_stock_history
 
 load_dotenv()
@@ -544,7 +545,7 @@ if st.button("Generate historical explanation", type="primary"):
             else:
                 st.error(result + " Please retry or inspect the statistics directly.")
         except Exception as exc:
-            st.error(f"AI service unavailable: {exc}")
+            st.error(f"AI service unavailable: {format_ai_error(exc)}")
             st.info("Your calculated charts and statistics remain available without the AI service.")
 
 st.subheader("Compare two symbols")
@@ -584,7 +585,7 @@ else:
                 else:
                     st.error(result)
             except Exception as exc:
-                st.error(f"AI comparison unavailable: {exc}")
+                st.error(f"AI comparison unavailable: {format_ai_error(exc)}")
 
 st.subheader("Learn the terminology")
 term = st.selectbox("Choose a term", ["Moving average", "Volatility", "Daily return"])
@@ -597,7 +598,7 @@ if st.button("Explain this term"):
         else:
             st.error(result)
     except Exception as exc:
-        st.error(f"Term explanation unavailable: {exc}")
+        st.error(f"Term explanation unavailable: {format_ai_error(exc)}")
 
 st.caption("Statistics are computed locally with Pandas. Historical patterns do not establish future performance.")
 
@@ -636,4 +637,4 @@ if question:
                 else:
                     st.warning(result)
             except Exception as exc:
-                st.error(f"AI assistant unavailable: {exc}")
+                st.error(f"AI assistant unavailable: {format_ai_error(exc)}")
