@@ -65,13 +65,14 @@ Latest recorded result: **24 passed, 0 failed**. See `test-log.md` for details a
 
 The application is deployed on Streamlit Community Cloud.
 
-- Repository: `prabhudev30/AI-Stock-Price-Trend-Narrator`
-- Branch: `main`
-- Entrypoint: `Mini Project/app.py`
+Live application:
+https://ai-stock-price-trend-narrator-hs7hnht6c5oriuyyegwpbb.streamlit.app/
 
-The deployment logs previously confirmed successful startup and an application update. The exact deployed Git commit has not yet been independently verified.
+- Repository: prabhudev30/AI-Stock-Price-Trend-Narrator
+- Branch: main
+- Entrypoint: Mini Project/app.py
 
-## Limitations
+Deployment startup and an application update were confirmed in Streamlit logs. The exact deployed Git commit remains unverified.## Limitations
 
 - Uses synthetic sample data.
 - Sudden price changes are not automatically adjusted or classified as stock splits.
